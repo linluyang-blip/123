@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML 測試頁面</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    button, input {
+      padding: 8px 12px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 16px;
+      font-weight: bold;
+      color: #0a7a3d;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello, 世界!</h1>
+  <p>看到這段文字,代表 HTML 正常顯示。</p>
+
+  <h2>JavaScript 測試</h2>
+  <input id="name" type="text" placeholder="輸入你的名字" aria-label="名字">
+  <button id="greet">打招呼</button>
+  <button id="count">點擊次數:0</button>
+  <p id="result"></p>
+
+  <script>
+    let clicks = 0;
+
+    document.getElementById("greet").addEventListener("click", () => {
+      const name = document.getElementById("name").value.trim() || "訪客";
+      document.getElementById("result").textContent = `你好,${name}!`;
+    });
+
+    document.getElementById("count").addEventListener("click", (e) => {
+      clicks++;
+      e.target.textContent = `點擊次數:${clicks}`;
+    });
+  </script>
+</body>
+</html>
